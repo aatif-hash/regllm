@@ -294,9 +294,24 @@ def test_uk_legislation_crawl_delay_and_rate_floor(fixtures_dir):
 @pytest.mark.parametrize(
     "url",
     [
+        "https://WWW.legislation.gov.uk/ukpga/2000/8/section/19",
+        "https://www.legislation.gov.uk:443/ukpga/2000/8/section/19",
+        "http://legislation.gov.uk:80/ukpga/2000/8/section/19",
+    ],
+)
+def test_uk_legislation_accepts_uppercase_host_and_default_ports(url):
+    expected = "https://www.legislation.gov.uk/ukpga/2000/8/section/19"
+    assert legislation_uk.data_url(url) == (expected, f"{expected}/data.xml")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
         "https://example.com/ukpga/2000/8",
+        "https://example.com/ukpga/2000/8/section/19",
         "ftp://www.legislation.gov.uk/ukpga/2000/8",
         "https://www.legislation.gov.uk/",
+        "https://www.legislation.gov.uk:8080/ukpga/2000/8/section/19",
     ],
 )
 def test_uk_legislation_rejects_other_urls(url):
