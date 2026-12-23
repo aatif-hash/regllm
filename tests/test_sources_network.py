@@ -312,6 +312,8 @@ def test_uk_legislation_accepts_uppercase_host_and_default_ports(url):
         "ftp://www.legislation.gov.uk/ukpga/2000/8",
         "https://www.legislation.gov.uk/",
         "https://www.legislation.gov.uk:8080/ukpga/2000/8/section/19",
+        "https://www.legislation.gov.uk:abc/ukpga/2000/8/section/19",
+        "https://www.legislation.gov.uk:99999/ukpga/2000/8/section/19",
     ],
 )
 def test_uk_legislation_rejects_other_urls(url):

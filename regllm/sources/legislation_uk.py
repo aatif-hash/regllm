@@ -59,10 +59,14 @@ _SKIP = {"CommentaryRef", "Commentaries", "Pnumber", "Title", "Footnote", "Footn
 def data_url(url: str) -> tuple[str, str]:
     """Return ``(page_url, data_xml_url)`` for a legislation.gov.uk URL."""
     parts = urlsplit(url.strip())
+    try:
+        port = parts.port
+    except ValueError:  # a port that is not a number, or out of range
+        port = -1
     if (
         parts.scheme not in ("https", "http")
         or parts.hostname not in (HOST, "legislation.gov.uk")
-        or parts.port not in (None, 443, 80)
+        or port not in (None, 443, 80)
     ):
         raise SourceError(f"not a legislation.gov.uk URL: {url!r}")
     path = parts.path.rstrip("/")
